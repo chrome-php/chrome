@@ -110,7 +110,7 @@ class Connection extends EventEmitter implements LoggerAwareInterface
 
         // create socket client
         if (\is_string($socketClient)) {
-            $socketClient = new Wrench(new WrenchBaseClient($socketClient, 'http://127.0.0.1'), $this->logger);
+            $socketClient = new Wrench(new WrenchBaseClient($socketClient), $this->logger);
         } elseif (!\is_object($socketClient) && !$socketClient instanceof SocketInterface) {
             throw new InvalidArgumentException('$socketClient param should be either a SockInterface instance or a web socket uri string');
         }

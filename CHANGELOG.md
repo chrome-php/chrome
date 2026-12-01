@@ -1,6 +1,13 @@
 # CHANGELOG
 
 
+## 1.17.0 (UPCOMING)
+
+* Stop sending an `Origin` header when connecting to the browser
+* Stop starting Chrome with `--remote-allow-origins=*`
+* Require `chrome-php/wrench` `^1.10`
+
+
 ## 1.16.3 (2026-11-25)
 
 * Fix failed connections and stalled reads when connecting to a browser over `wss://`
