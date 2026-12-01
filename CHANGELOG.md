@@ -3,8 +3,8 @@
 
 ## 1.17.0 (UPCOMING)
 
-* Stop sending an `Origin` header when connecting to the browser, so browsers started without `--remote-allow-origins` accept the connection
-* Stop starting Chrome with `--remote-allow-origins=*`; pass it through `customFlags` if another client that sends an `Origin` header has to connect
+* Stop sending an `Origin` header when connecting to the browser
+* Stop starting Chrome with `--remote-allow-origins=*`
 * Require `chrome-php/wrench` `^1.10`
 
 
