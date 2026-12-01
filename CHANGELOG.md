@@ -1,7 +1,7 @@
 # CHANGELOG
 
 
-## 1.17.0 (UPCOMING)
+## 1.17.0 (2026-12-01)
 
 * Stop sending an `Origin` header when connecting to the browser
 * Stop starting Chrome with `--remote-allow-origins=*`
