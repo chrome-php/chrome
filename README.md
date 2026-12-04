@@ -214,6 +214,55 @@ try {
 }
 ```
 
+#### Connect to a browser managed by another process
+
+Use the full browser-level WebSocket URL supplied by the process or service managing Chrome.
+For example, a service may issue an authenticated WSS URL with a token
+in the address. Use a CI secret or a local environment variable to pass that full URL to PHP.
+The [Cloudbrowser connection guide](https://cloudbrowser.tv/docs/connections)
+shows one way a hosted service provides this type of endpoint.
+
+When the other process owns Chrome, close the tab you opened and disconnect the client.
+`Browser::close()` requests shutdown of the entire browser. The cleanup below leaves
+existing tabs and the browser process available to their owner.
+
+```php
+declare(strict_types=1);
+
+require __DIR__ . '/vendor/autoload.php';
+
+use HeadlessChromium\BrowserFactory;
+
+$endpoint = getenv('BROWSER_CDP_URL');
+if (!is_string($endpoint) || $endpoint === '') {
+    fwrite(STDERR, "Set BROWSER_CDP_URL to a browser-level WebSocket address.\n");
+    exit(2);
+}
+
+$expectedTitle = 'PHP hosted browser smoke test';
+$pageUrl = 'data:text/html,' . rawurlencode('<title>' . $expectedTitle . '</title>');
+try {
+    $browser = BrowserFactory::connectToBrowser($endpoint);
+    try {
+        $page = $browser->createPage();
+        try {
+            $page->navigate($pageUrl)->waitForNavigation();
+            if ($page->evaluate('document.title')->getReturnValue() !== $expectedTitle) {
+                throw new RuntimeException('The expected page did not load.');
+            }
+            echo "Verified the synthetic page title.\n";
+        } finally {
+            $page->close();
+        }
+    } finally {
+        $browser->getConnection()->disconnect();
+    }
+} catch (Throwable $error) {
+    fwrite(STDERR, "Browser smoke check failed: " . get_class($error) . "\n");
+    exit(1);
+}
+```
+
 ### Browser API
 
 #### Create a new page (tab)
