@@ -234,6 +234,12 @@ $pages = $browser->getPages();
 $browser->close();
 ```
 
+This shuts down Chrome itself. If you connected with `BrowserFactory::connectToBrowser()` to a browser that others are still using, close only the pages you created instead:
+
+```php
+$page->close();
+```
+
 ### Set a script to evaluate before every page created by this browser will navigate
 
 ```php
