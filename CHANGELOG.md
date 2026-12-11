@@ -1,7 +1,7 @@
 # CHANGELOG
 
 
-## 1.17.1 (UPCOMING)
+## 1.17.1 ((2026-12-11)
 
 * Security fix for unsafe creation of the temporary user data directory
 
