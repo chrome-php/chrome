@@ -1,6 +1,11 @@
 # CHANGELOG
 
 
+## 1.17.1 (UPCOMING)
+
+* Security fix for unsafe creation of the temporary user data directory
+
+
 ## 1.17.0 (2026-12-01)
 
 * Stop sending an `Origin` header when connecting to the browser

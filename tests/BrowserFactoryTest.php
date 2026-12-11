@@ -30,6 +30,27 @@ class BrowserFactoryTest extends BaseTestCase
         self::assertMatchesRegularExpression('#^ws://#', $browser->getSocketUri());
     }
 
+    public function testTemporaryUserDataDir(): void
+    {
+        $stream = \fopen('php://temp', 'r+');
+
+        $factory = new BrowserFactory();
+
+        $factory->createBrowser([
+            'debugLogger' => $stream,
+        ]);
+
+        \rewind($stream);
+
+        $pattern = '#process: using directory: ('.\preg_quote(\realpath(\sys_get_temp_dir()).\DIRECTORY_SEPARATOR, '#').'chromium-php-[0-9a-f]{32}) #';
+
+        self::assertSame(1, \preg_match($pattern, \stream_get_contents($stream), $matches));
+
+        if ('\\' !== \DIRECTORY_SEPARATOR) {
+            self::assertSame(0700, \fileperms($matches[1]) & 0777);
+        }
+    }
+
     public function testWindowSizeOption(): void
     {
         $factory = new BrowserFactory();
