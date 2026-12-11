@@ -491,11 +491,18 @@ class BrowserProcess implements LoggerAwareInterface
      */
     private function createTempDir()
     {
-        $tmpFile = \tempnam(\sys_get_temp_dir(), 'chromium-php-');
+        $tmpRoot = \realpath(\sys_get_temp_dir());
 
-        \unlink($tmpFile);
-        \mkdir($tmpFile);
+        if (false === $tmpRoot) {
+            throw new RuntimeException('Cannot resolve temporary directory');
+        }
 
-        return $tmpFile;
+        $tmpDir = $tmpRoot.\DIRECTORY_SEPARATOR.'chromium-php-'.\bin2hex(\random_bytes(16));
+
+        if (!@\mkdir($tmpDir, 0700)) {
+            throw new RuntimeException(\sprintf('Cannot create temporary directory "%s"', $tmpDir));
+        }
+
+        return $tmpDir;
     }
 }
